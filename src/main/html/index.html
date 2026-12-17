@@ -34,12 +34,8 @@
 
   <script type="text/javascript">
     $(function () {
-      var url = window.location.search.match(/url=([^&]+)/);
-      if (url && url.length > 1) {
-        url = decodeURIComponent(url[1]);
-      } else {
-        url = window.location.protocol + "//" +  window.location.host + "/api-doc";
-      }
+      // Only ever load the server's own spec; a ?url= override lets any page inject content.
+      var url = window.location.protocol + "//" +  window.location.host + "/api-doc";
 
       hljs.configure({
         highlightSizeThreshold: 5000
